@@ -6,18 +6,18 @@ import type { Recipe as RecipeT } from '../types';
 export default function RecipeCard({ recipe, onPress }: { recipe: RecipeT; onPress: () => void }) {
   return (
     <TouchableOpacity onPress={onPress} style={styles.card}>
-    {recipe.image ? (
-    <Image source={{ uri: recipe.image }} style={styles.image} resizeMode="cover" />
-    ) : (
-    <View style={[styles.image, styles.placeholder]} />
-    )}
-    <View style={styles.meta}>
-    <Text style={styles.title} numberOfLines={2}>{recipe.title}</Text>
-    <Text style={styles.sub}>
-    {recipe.readyInMinutes ? `${recipe.readyInMinutes} min` : '·'}
-    {recipe.servings ? ` • ${recipe.servings} servings` : ''}
-    </Text>
-    </View>
+      {recipe.image ? (
+        <Image source={{ uri: recipe.image }} style={styles.image} resizeMode="cover" />
+      ) : (
+        <View style={[styles.image, styles.placeholder]} />
+      )}
+      <View style={styles.meta}>
+        <Text style={styles.title} numberOfLines={2}>{recipe.title}</Text>
+        <Text style={styles.sub}>
+          {recipe.readyInMinutes ? `${recipe.readyInMinutes} min` : '·'}
+          {recipe.servings ? ` • ${recipe.servings} servings` : ''}
+        </Text>
+      </View>
     </TouchableOpacity>
   );
 }

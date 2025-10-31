@@ -11,35 +11,35 @@ import type { Recipe as RType } from '../types';
 
 
 export default function ResultsScreen({ route, navigation }: NSSP<RL, 'Results'>) {
-const { query } = route.params;
-const [recipes, setRecipes] = useState<RType[] | null>(null);
-const [error, setError] = useState<string | null>(null);
-useEffect(() => {
-(async () => {
-try {
-const data = await fetchRecipesFromAI(query);
-const parsed = AIResponseSchema.parse(data);
-setRecipes(parsed.recipes);
-} catch (e: any) {
-setError(e?.message || 'Failed to fetch recipes');
-}
-})();
-}, [query]);
-if (error) return <ViewR style={styleRes.container}><EmptyState title="Something went wrong" subtitle={error} /></ViewR>;
-if (!recipes) return <ViewR style={styleRes.container}><Loading label="Generating tasty ideas..." /></ViewR>;
-if (recipes.length === 0) return <ViewR style={styleRes.container}><EmptyState title="No recipes found" subtitle="Try changing your description." /></ViewR>;
-return (
-<ViewR style={styleRes.container}>
-<FlatList
-contentContainerStyle={{ padding: 16 }}
-data={recipes}
-keyExtractor={(item) => item.id}
-renderItem={({ item }) => (
-<RecipeCard recipe={item} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })} />
-)}
-/>
-</ViewR>
-);
+    const { query } = route.params;
+    const [recipes, setRecipes] = useState<RType[] | null>(null);
+    const [error, setError] = useState<string | null>(null);
+    useEffect(() => {
+        (async () => {
+            try {
+                const data = await fetchRecipesFromAI(query);
+                const parsed = AIResponseSchema.parse(data);
+                setRecipes(parsed.recipes);
+            } catch (e: any) {
+                setError(e?.message || 'Failed to fetch recipes');
+            }
+        })();
+    }, [query]);
+    if (error) return <ViewR style={styleRes.container}><EmptyState title="Something went wrong" subtitle={error} /></ViewR>;
+    if (!recipes) return <ViewR style={styleRes.container}><Loading label="Generating tasty ideas..." /></ViewR>;
+    if (recipes.length === 0) return <ViewR style={styleRes.container}><EmptyState title="No recipes found" subtitle="Try changing your description." /></ViewR>;
+    return (
+        <ViewR style={styleRes.container}>
+            <FlatList
+                contentContainerStyle={{ padding: 16 }}
+                data={recipes}
+                keyExtractor={(item) => item.id}
+                renderItem={({ item }) => (
+                    <RecipeCard recipe={item} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })} />
+                )}
+            />
+        </ViewR>
+    );
 }
 
 
